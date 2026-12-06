@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "generate:thumbnails": "python3 scripts/generate_hdri_thumbnails.py && node scripts/render_model_thumbnails.mjs",
     "generate:index": "python3 scripts/build_index.py",
     "dev": "vite --host 0.0.0.0",
     "build": "npm run generate:index && vite build",
