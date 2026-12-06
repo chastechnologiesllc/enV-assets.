@@ -45,6 +45,17 @@ jobs:
         run: npm run build
       - name: Package preview assets and full metadata
         run: python3 viewer/scripts/package_site.py
+      - name: Download and verify full-library archive
+        shell: bash
+        run: |
+          archive=viewer/dist/downloads/scene_studio_audited_full_library.zip
+          mkdir -p "$(dirname "$archive")"
+          curl --fail --location --retry 3 --retry-delay 5 --silent --show-error \
+            'https://github.com/chastechnologiesllc/enV-assets./releases/download/assets-v1.0.0/scene_studio_audited_full_library.zip' \
+            --output "$archive"
+          printf '%s  %s\n' 'f836ca0ec94a624f18c6b9cb33de5110347504be91b53d0f718156bb2be092f3' "$archive" | sha256sum --check
+          test "$(stat -c '%s' "$archive")" -eq 602727364
+          du -sh viewer/dist
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
